@@ -1,192 +1,64 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>REVEXA AI | Your Intelligent Platform</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #080f20;
-            color: white;
-        }
-
-        header {
-            padding: 22px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #25304a;
-        }
-
-        .logo {
-            font-size: 27px;
-            font-weight: bold;
-            color: #55b9ff;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 20px;
-        }
-
-        .hero {
-            text-align: center;
-            padding: 100px 20px 60px;
-        }
-
-        .hero h1 {
-            font-size: 48px;
-            margin-bottom: 20px;
-        }
-
-        .hero h1 span {
-            color: #55b9ff;
-        }
-
-        .hero p {
-            color: #b4c0d5;
-            font-size: 18px;
-            margin-bottom: 30px;
-        }
-
-        .search {
-            max-width: 600px;
-            margin: auto;
-            display: flex;
-            gap: 10px;
-        }
-
-        .search input {
-            flex: 1;
-            padding: 16px;
-            border-radius: 10px;
-            border: none;
-        }
-
-        .search button {
-            padding: 16px 25px;
-            background: #1688e8;
-            color: white;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-        }
-
-        .features {
-            padding: 50px 8%;
-            display: grid;
-            grid-template-columns:
-                repeat(auto-fit, minmax(220px, 1fr));
-            gap: 22px;
-        }
-
-        .card {
-            background: #111d35;
-            border: 1px solid #293a5a;
-            padding: 30px;
-            border-radius: 15px;
-        }
-
-        .card h2 {
-            color: #55b9ff;
-            margin-bottom: 15px;
-        }
-
-        .card p {
-            color: #b4c0d5;
-            line-height: 1.6;
-        }
-
-        footer {
-            text-align: center;
-            padding: 30px;
-            color: #8fa0bb;
-        }
-    </style>
+    <title>REVEXA AI</title>
 </head>
-
 <body>
 
-<header>
-    <div class="logo">REVEXA AI</div>
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#features">Features</a>
-    </nav>
-</header>
+    <h1>REVEXA AI</h1>
 
-<section class="hero" id="home">
-    <h1>Welcome to <span>REVEXA AI</span></h1>
-
-    <p>
-        Your intelligent platform for learning,
-        coding, searching and productivity.
-    </p>
-
-    <div class="search">
-        <input id="question"
+    <input
         type="text"
-        placeholder="Ask REVEXA AI anything...">
+        id="question"
+        placeholder="Ask REVEXA AI anything..."
+    >
 
-        <button onclick="askAI()">Ask AI</button>
-    </div>
+    <button onclick="askAI()">Ask AI</button>
 
-    <p id="response" style="margin-top:25px;"></p>
-</section>
+    <div id="response"></div>
 
-<section class="features" id="features">
+    <script>
+        async function askAI() {
+            const question = document
+                .getElementById("question")
+                .value.trim();
 
-    <div class="card">
-        <h2>AI Chat</h2>
-        <p>Chat with your intelligent assistant.</p>
-    </div>
+            const response =
+                document.getElementById("response");
 
-    <div class="card">
-        <h2>Web Search</h2>
-        <p>Explore information and discover knowledge.</p>
-    </div>
+            if (!question) {
+                response.textContent =
+                    "Please enter a question.";
+                return;
+            }
 
-    <div class="card">
-        <h2>AI Learning</h2>
-        <p>Learn new subjects with simple explanations.</p>
-    </div>
-
-    <div class="card">
-        <h2>Coding Assistant</h2>
-        <p>Explore programming and develop projects.</p>
-    </div>
-
-</section>
-
-<footer>
-    © 2026 REVEXA AI. All rights reserved.
-</footer>
-
-<script>
-    function askAI() {
-        const question =
-            document.getElementById("question").value;
-
-        const response =
-            document.getElementById("response");
-
-        if (question.trim() === "") {
-            response.textContent = "Please enter a question.";
-        } else {
             response.textContent =
-                "REVEXA AI interface is ready. AI connection is coming soon!";
+                "REVEXA AI is thinking...";
+
+            try {
+                const result = await fetch("/api/chat", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ question })
+                });
+
+                const data = await result.json();
+
+                if (!result.ok) {
+                    throw new Error("AI request failed");
+                }
+
+                response.textContent = data.answer;
+
+            } catch (error) {
+                response.textContent =
+                    "Connection error. Please try again.";
+                console.error(error);
+            }
         }
-    }
-</script>
+    </script>
 
 </body>
 </html>
