@@ -1,32 +1,5 @@
-# REVEXA AI — Mobile Application
+# Mobile experience
 
-Welcome to the mobile application development section of REVEXA AI.
+The Revexa website and workspace are responsive browser experiences designed for phone and tablet sizes, with a mobile navigation menu and larger touch targets in the workspace.
 
-## Vision
-
-Make REVEXA AI accessible on smartphones and tablets.
-
-## Planned Features
-
-- AI Chat
-- Intelligent Search
-- AI Learning Assistant
-- AI Coding Assistant
-- User Accounts
-- Conversation History
-- Mobile-friendly Interface
-
-## Planned Technologies
-
-- React Native
-- TypeScript
-- Android
-- iOS
-
-## Development Status
-
-Version: 1.0
-
-Status: Planned
-
-Target Launch: 2027
+There is no native Android or iOS application in this repository yet. A React Native app, app-store distribution, and native-specific features remain future work; the current mobile experience is the website and browser workspace.
