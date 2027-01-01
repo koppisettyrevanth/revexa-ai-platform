@@ -1,49 +1,25 @@
-# REVEXA AI — Frontend
+# REVEXA AI frontend
 
-Welcome to the frontend of REVEXA AI.
+The current frontend is a dependency-free static MVP in the repository-root `index.html`. Serve the repository root over HTTP to try it; see the root README for a quick-start command.
 
-REVEXA AI is an all-in-one artificial intelligence platform designed to help everyone learn, create, search, code, and improve productivity.
+## Current behavior
 
-## Our Mission
+- Chat, research, writing, and document workspaces share one responsive interface.
+- Chat and writing show clearly labeled local demo replies. Research does not fabricate sources: live web search and citations are not configured.
+- The document workspace reads TXT, Markdown, CSV, and PDF files locally in the browser. PDF reading loads the pinned PDF.js 3.11.174 build from cdnjs; PDF.js receives the document bytes only in the browser. Extracted text stays in memory and is capped at 50,000 characters.
+- Conversation history and preview preferences are stored in browser `localStorage`; uploaded files and extracted document text are not persisted.
+- The account and subscription controls are previews, not authentication or billing.
 
-To make artificial intelligence accessible, useful, and easy to understand for everyone.
+## Optional AI endpoint
 
-## Frontend Features
+When available at the same origin, `POST /api/chat` receives a JSON object:
 
-The frontend will provide:
+```json
+{
+  "question": "The user's prompt",
+  "mode": "chat",
+  "documentText": "Extracted text, up to 50000 characters"
+}
+```
 
-- AI Chat
-- Intelligent Web Search
-- AI Learning Assistant
-- AI Coding Assistant
-- AI Writing Assistant
-- Document Summarization
-- User Login and Registration
-- Conversation History
-
-## Technology Stack
-
-Planned technologies:
-
-- Next.js
-- React
-- TypeScript
-- Tailwind CSS
-
-## Development Status
-
-Project: REVEXA AI
-
-Version: 1.0
-
-Status: Under Development
-
-Target Launch: 2027
-
-## Project Vision
-
-Build a professional, responsive, and user-friendly AI platform accessible through web browsers and mobile devices.
-
----
-
-© 2027 REVEXA AI. All rights reserved.
+`mode` is one of `chat`, `research`, `write`, or `documents`. A successful JSON response must include a non-empty string `answer`. Do not place AI provider keys in frontend code. The backend must enforce authentication and authorization where applicable, input validation, document-size limits, rate limits, privacy controls, and safe provider usage.
