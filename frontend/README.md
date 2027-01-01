@@ -1,12 +1,12 @@
 # REVEXA AI frontend
 
-The current frontend is a dependency-free static MVP in the repository-root `index.html`. Serve the repository root over HTTP to try it; see the root README for a quick-start command.
+The frontend is a dependency-free static site: `index.html` is the public product website and `app.html` is the interactive workspace. Serve the repository root over HTTP to try both; see the root README for a quick-start command.
 
 ## Current behavior
 
 - Chat, research, writing, and document workspaces share one responsive interface.
 - Chat and writing show clearly labeled local demo replies. Research does not fabricate sources: live web search and citations are not configured.
-- The document workspace reads TXT, Markdown, CSV, and PDF files locally in the browser. PDF reading loads the pinned PDF.js 3.11.174 build from cdnjs; PDF.js receives the document bytes only in the browser. Extracted text stays in memory and is capped at 50,000 characters.
+- The document workspace reads TXT, Markdown, CSV, and PDF files locally in the browser. PDF reading loads the pinned PDF.js 3.11.174 build from cdnjs; PDF.js receives the document bytes only in the browser. Extracted text stays in memory and is capped at 50,000 characters. When a question is submitted with the local AI backend configured, that text is sent to the configured AI provider. Do not upload sensitive documents in this preview.
 - Conversation history and preview preferences are stored in browser `localStorage`; uploaded files and extracted document text are not persisted.
 - The account and subscription controls are previews, not authentication or billing.
 

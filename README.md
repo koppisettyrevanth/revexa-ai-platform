@@ -10,13 +10,13 @@ Run the local backend and static server with Python 3.10+ and its standard libra
 python backend/server.py
 ```
 
-Then open `http://127.0.0.1:8000`. The app needs no build step or package installation. Alternatively, serve the repo root with a static server to try the browser-only demo (without the API).
+Then open `http://127.0.0.1:8000` for the public website or `http://127.0.0.1:8000/app.html` for the workspace. The project needs no build step or package installation. Alternatively, serve the repo root with a static server to try the browser-only demo (without the API).
 
 ## What works now
 
-- Responsive workspace navigation for chat, research, writing, and documents.
+- Responsive public website and workspace navigation for chat, research, writing, and documents.
 - Local demo replies for chat and writing; research explains that live search and citations are not connected.
-- PDF text extraction (PDF.js is loaded from cdnjs when a PDF is selected) and local TXT, Markdown, and CSV reading. Extracted document text stays in browser memory and is limited to 50,000 characters; files are limited to 5 MB.
+- PDF text extraction (PDF.js is loaded from cdnjs when a PDF is selected) and local TXT, Markdown, and CSV reading. Extracted text stays in browser memory until a question is submitted to a configured AI provider; context is limited to 50,000 characters and files to 5 MB. Do not upload sensitive documents in this preview.
 - Local conversation history, display name, and plan preview using this browser's `localStorage`. Uploaded file contents are not saved there.
 - Free, Plus (₹299/month), and Pro (₹699/month) plan previews. Selecting a plan does not charge the user.
 - Local Python API for chat, writing, and extracted document context, with server-side proxying to an optional OpenAI-compatible provider. Configure `REVEXA_AI_API_KEY` and `REVEXA_AI_MODEL`; optionally set `REVEXA_AI_BASE_URL`. Credentials are not sent to the browser. Without AI configuration, the UI explicitly uses local demo replies.
@@ -35,7 +35,8 @@ Then open `http://127.0.0.1:8000`. The app needs no build step or package instal
 
 ## Repository
 
-- `index.html` — complete static MVP.
+- `index.html` — public website with original branding, product overview, INR plan previews, and FAQ.
+- `app.html` — responsive AI workspace.
 - `backend/server.py` — loopback-only local static/API server.
 - `frontend/README.md` — current frontend behavior and integration contract.
 - `backend/README.md` — backend responsibilities and launch prerequisites.

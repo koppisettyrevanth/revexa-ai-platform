@@ -1,6 +1,6 @@
 # Revexa AI local backend
 
-`server.py` uses only the Python standard library. It serves the root static app and implements the same-origin `POST /api/chat` endpoint. By default it binds to `127.0.0.1:8000`.
+`server.py` uses only the Python standard library. It serves the public website at `/`, the workspace at `/app.html`, and the same-origin `POST /api/chat` endpoint. By default it binds to `127.0.0.1:8000`.
 
 Run from the repository root:
 

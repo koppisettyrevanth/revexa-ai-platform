@@ -4,184 +4,178 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111a24">
-  <meta name="description" content="One thoughtful workspace for AI chat, research, writing, and documents.">
-  <title>Revexa AI — one clear space to think</title>
+  <meta name="description" content="Meet Revexa AI: one clear workspace for conversation, writing, research planning, and documents.">
+  <title>Revexa AI — room to think, space to make</title>
   <style>
     :root {
       color-scheme: light;
       --ink: #17212b;
       --muted: #74808a;
-      --line: #e7e9e9;
-      --paper: #fbfbf9;
+      --line: #e7e9e4;
+      --paper: #fbfbf8;
       --white: #fff;
       --nav: #111a24;
-      --nav-muted: #9da8b2;
       --accent: #c8f169;
-      --accent-ink: #213019;
-      --blue: #4774e8;
-      --shadow: 0 18px 55px rgba(20, 33, 44, .12);
+      --green: #697e4d;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-synthesis: none;
       text-rendering: optimizeLegibility;
+      scroll-behavior: smooth;
     }
 
     * { box-sizing: border-box; }
-    [hidden] { display: none !important; }
-    body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--paper); color: var(--ink); }
-    button, textarea, input { font: inherit; }
-    button { cursor: pointer; }
-    button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid rgba(71, 116, 232, .45); outline-offset: 2px; }
-    .app { display: grid; grid-template-columns: 252px minmax(0, 1fr); min-height: 100vh; }
-    .sidebar { position: sticky; top: 0; display: flex; flex-direction: column; height: 100vh; padding: 24px 16px 18px; background: var(--nav); color: #f8fafb; }
-    .brand { display: flex; align-items: center; gap: 11px; padding: 1px 9px 28px; color: inherit; text-decoration: none; }
-    .brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-size: 19px; font-weight: 850; letter-spacing: -2px; }
-    .brand-name { font-size: 17px; font-weight: 760; letter-spacing: .085em; }
-    .brand-caption { margin-top: 2px; color: #91a0ad; font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }
-    .new-chat { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 11px 12px; border: 1px solid #38434c; border-radius: 11px; background: #1a2530; color: #fff; font-size: 13px; font-weight: 620; transition: background .18s, border-color .18s; }
-    .new-chat:hover { background: #23313d; border-color: #53606a; }
-    .side-label { margin: 27px 10px 10px; color: #81909b; font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
-    .nav-list { display: grid; gap: 4px; }
-    .nav-item { display: flex; align-items: center; gap: 11px; width: 100%; padding: 10px 11px; border: 0; border-radius: 9px; background: transparent; color: var(--nav-muted); text-align: left; font-size: 13px; transition: .18s; }
-    .nav-item:hover { background: #1a2631; color: white; }
-    .nav-item.active { background: #25313b; color: white; }
-    .nav-item.active .nav-icon { color: var(--accent); }
-    .nav-icon { display: inline-grid; width: 18px; place-items: center; color: #9eabb4; font-size: 16px; }
-    .history { min-height: 0; overflow: auto; }
-    .history-item { display: block; overflow: hidden; width: 100%; padding: 9px 10px; border: 0; border-radius: 8px; background: transparent; color: #a7b0b8; text-align: left; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
-    .history-item:hover, .history-item.active { background: #1a2631; color: #fff; }
-    .side-spacer { flex: 1; min-height: 20px; }
-    .upgrade-card { margin: 14px 2px; padding: 14px; border: 1px solid #35424c; border-radius: 12px; background: linear-gradient(140deg, #1d2b35, #17222c); }
-    .upgrade-card strong { display: block; font-size: 12px; }
-    .upgrade-card p { margin: 6px 0 11px; color: #9ba8b0; font-size: 11px; line-height: 1.5; }
-    .upgrade-card button { padding: 0; border: 0; background: transparent; color: var(--accent); font-size: 11px; font-weight: 700; }
-    .account-button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 11px 8px 3px; border: 0; border-top: 1px solid #303b44; background: transparent; color: white; text-align: left; }
-    .avatar { display: grid; width: 31px; height: 31px; flex: 0 0 31px; place-items: center; border-radius: 50%; background: #d3d9d4; color: #32403b; font-size: 12px; font-weight: 750; }
-    .account-copy { min-width: 0; flex: 1; }
-    .account-name { display: block; overflow: hidden; font-size: 12px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
-    .account-plan { display: block; margin-top: 2px; color: #98a4ad; font-size: 10px; }
-    .account-arrow { color: #8d99a2; }
+    html { scroll-padding-top: 85px; }
+    body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink); }
+    a { color: inherit; }
+    button { font: inherit; cursor: pointer; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #799a52; outline-offset: 3px; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    .topbar { position: sticky; z-index: 20; top: 0; border-bottom: 1px solid rgba(30, 42, 44, .08); background: rgba(251, 251, 248, .92); backdrop-filter: blur(14px); }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 72px; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand-mark { display: grid; width: 35px; height: 35px; place-items: center; border-radius: 12px; background: var(--accent); color: #23321c; font-size: 19px; font-weight: 850; letter-spacing: -2px; }
+    .brand-name { font-size: 15px; font-weight: 780; letter-spacing: .1em; }
+    .brand-caption { margin-top: 2px; color: #87918c; font-size: 9px; letter-spacing: .13em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { color: #66716f; text-decoration: none; font-size: 12px; font-weight: 560; }
+    .nav-links a:hover { color: #26332d; }
+    .nav-actions { display: flex; align-items: center; gap: 9px; }
+    .button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; border: 1px solid transparent; border-radius: 9px; text-decoration: none; white-space: nowrap; font-size: 12px; font-weight: 680; transition: transform .18s, background .18s, border-color .18s; }
+    .button:hover { transform: translateY(-1px); }
+    .button-dark { background: var(--nav); color: white; }
+    .button-dark:hover { background: #293a40; }
+    .button-outline { border-color: #e3e7df; background: transparent; color: #45514e; }
+    .button-outline:hover { border-color: #cbd6c0; background: #fff; }
+    .menu-button { display: none; width: 44px; height: 44px; place-items: center; border: 1px solid var(--line); border-radius: 10px; background: white; color: var(--ink); font-size: 18px; }
 
-    .main { min-width: 0; min-height: 100vh; }
-    .topbar { display: flex; align-items: center; justify-content: space-between; height: 72px; padding: 0 clamp(20px, 5vw, 72px); border-bottom: 1px solid #eeefec; }
-    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 12px; }
-    .mobile-menu { display: none; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
-    .crumb { color: #74808a; font-size: 12px; }
-    .crumb strong { color: #303b44; font-weight: 650; }
-    .demo-badge { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid #e8e9e5; border-radius: 30px; background: #fff; color: #606b73; font-size: 10px; font-weight: 680; letter-spacing: .035em; }
-    .demo-dot { width: 7px; height: 7px; border-radius: 50%; background: #eba84a; }
-    .plan-chip { padding: 7px 11px; border: 1px solid #e6e9df; border-radius: 30px; background: #f3f6eb; color: #46513a; font-size: 11px; font-weight: 650; }
-    .content { width: min(100%, 1030px); margin: 0 auto; padding: clamp(32px, 7vh, 68px) clamp(20px, 5vw, 72px) 26px; }
-    .welcome { position: relative; overflow: hidden; padding: clamp(25px, 5vw, 43px); border: 1px solid #eceee8; border-radius: 20px; background: linear-gradient(112deg, #f3f5ec, #f7f8f2 54%, #f1f5ee); }
-    .welcome:after { position: absolute; top: -105px; right: -42px; width: 245px; height: 245px; border: 1px solid rgba(157, 181, 111, .24); border-radius: 45% 55% 61% 39%; content: ""; transform: rotate(27deg); }
-    .welcome:before { position: absolute; top: -63px; right: 3px; width: 165px; height: 165px; border: 1px solid rgba(157, 181, 111, .23); border-radius: 50%; content: ""; }
-    .eyebrow { color: #788469; font-size: 10px; font-weight: 720; letter-spacing: .16em; text-transform: uppercase; }
-    h1 { max-width: 530px; margin: 15px 0 10px; font-size: clamp(30px, 4vw, 46px); font-weight: 660; letter-spacing: -.052em; line-height: 1.11; }
-    .welcome p { max-width: 470px; margin: 0; color: #69756e; font-size: 14px; line-height: 1.7; }
-    .feature-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 21px; }
-    .feature-tag { display: inline-flex; align-items: center; gap: 6px; padding: 7px 9px; border: 1px solid rgba(69, 86, 59, .12); border-radius: 7px; color: #55604e; font-size: 10px; font-weight: 600; }
-    .feature-tag span { color: #798d5e; }
-    .workspace { margin-top: 27px; }
-    .section-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-    .section-heading h2 { margin: 0; font-size: 13px; font-weight: 690; letter-spacing: -.01em; }
-    .section-heading span { color: #8b9499; font-size: 10px; }
-    .mode-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-    .mode-card { min-height: 105px; padding: 15px 14px; border: 1px solid #e8eae8; border-radius: 12px; background: #fff; color: var(--ink); text-align: left; transition: transform .18s, box-shadow .18s, border-color .18s; }
-    .mode-card:hover { border-color: #d4dfc5; box-shadow: 0 8px 22px rgba(30, 45, 28, .055); transform: translateY(-2px); }
-    .mode-card.selected { border-color: #c3d89e; background: #f9fbf5; }
-    .mode-symbol { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 8px; background: #f1f4eb; color: #61744a; font-size: 14px; }
-    .mode-card strong { display: block; margin-top: 12px; font-size: 12px; font-weight: 670; }
-    .mode-card small { display: block; margin-top: 4px; color: #889197; font-size: 10px; }
-    .composer-wrap { margin-top: 24px; }
-    .composer { padding: 14px; border: 1px solid #e2e5e3; border-radius: 14px; background: #fff; box-shadow: 0 7px 23px rgba(25, 38, 45, .035); transition: border-color .2s, box-shadow .2s; }
-    .composer:focus-within { border-color: #cbd9b7; box-shadow: 0 0 0 3px rgba(190, 211, 157, .14); }
-    .composer textarea { display: block; width: 100%; min-height: 54px; max-height: 180px; resize: vertical; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 14px; line-height: 1.55; }
-    .composer textarea::placeholder { color: #a0a8a9; }
-    .composer-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 9px; border-top: 1px solid #f0f1ef; }
-    .tool-group { display: flex; align-items: center; gap: 6px; }
-    .tool-button { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 9px; border: 0; border-radius: 8px; background: transparent; color: #737e83; font-size: 11px; font-weight: 570; }
-    .tool-button:hover { background: #f4f6f1; color: #3d4c3b; }
-    .send-button { display: inline-grid; width: 35px; height: 35px; place-items: center; border: 0; border-radius: 9px; background: var(--nav); color: #fff; font-size: 17px; transition: .18s; }
-    .send-button:hover { background: #293a40; }
-    .send-button:disabled { cursor: wait; opacity: .5; }
-    .helper-note { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 9px; color: #969d9d; font-size: 10px; line-height: 1.5; }
-    .attachment { display: none; align-items: center; gap: 8px; margin: 0 0 10px; padding: 8px 10px; border: 1px solid #edf0e7; border-radius: 8px; background: #f9fbf6; color: #52604d; font-size: 11px; }
-    .attachment.show { display: flex; }
-    .attachment-name { overflow: hidden; flex: 1; text-overflow: ellipsis; white-space: nowrap; }
-    .remove-file { border: 0; background: transparent; color: #788274; font-size: 16px; }
-    .suggestions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .suggestion { padding: 8px 11px; border: 1px solid #e6e9e4; border-radius: 24px; background: #fff; color: #677176; font-size: 10px; transition: .18s; }
-    .suggestion:hover { border-color: #c7d7ad; color: #46563f; }
+    .hero { position: relative; overflow: hidden; padding: clamp(64px, 9vw, 112px) 0 78px; }
+    .hero:before { position: absolute; z-index: -1; top: 42px; right: -155px; width: 520px; height: 520px; border: 1px solid rgba(145, 169, 105, .17); border-radius: 46% 54% 60% 40%; content: ""; transform: rotate(26deg); }
+    .hero:after { position: absolute; z-index: -1; top: 82px; right: -92px; width: 390px; height: 390px; border: 1px solid rgba(145, 169, 105, .17); border-radius: 50%; content: ""; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(350px, .92fr); align-items: center; gap: clamp(40px, 7vw, 90px); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #6b7c55; font-size: 10px; font-weight: 740; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow:before { width: 17px; height: 1px; background: #92a87a; content: ""; }
+    h1 { max-width: 610px; margin: 21px 0 17px; font-size: clamp(43px, 6vw, 70px); font-weight: 660; letter-spacing: -.066em; line-height: .99; }
+    .hero-copy { max-width: 460px; margin: 0; color: #69756e; font-size: 15px; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 27px; }
+    .hero-note { display: flex; align-items: flex-start; gap: 8px; max-width: 450px; margin-top: 17px; color: #89918c; font-size: 10px; line-height: 1.6; }
+    .hero-note span:first-child { color: #778c58; }
+    .preview-shell { position: relative; padding: 14px; border: 1px solid rgba(33, 47, 42, .11); border-radius: 19px; background: rgba(255,255,255,.77); box-shadow: 0 28px 80px rgba(34, 50, 37, .1); transform: rotate(1deg); }
+    .preview-top { display: flex; align-items: center; justify-content: space-between; padding: 2px 3px 13px; }
+    .preview-brand { display: inline-flex; align-items: center; gap: 7px; color: #26342e; font-size: 9px; font-weight: 760; letter-spacing: .09em; }
+    .preview-mark { display: grid; width: 20px; height: 20px; place-items: center; border-radius: 7px; background: var(--accent); color: #35462b; font-size: 12px; font-weight: 800; }
+    .preview-chip { padding: 5px 8px; border: 1px solid #ebede7; border-radius: 20px; color: #768178; font-size: 8px; font-weight: 650; }
+    .preview-body { min-height: 300px; padding: 21px; border: 1px solid #ecede8; border-radius: 13px; background: #fdfdfb; }
+    .preview-kicker { color: #859078; font-size: 8px; font-weight: 730; letter-spacing: .14em; }
+    .preview-body h2 { margin: 12px 0 7px; font-size: 23px; font-weight: 650; letter-spacing: -.045em; }
+    .preview-body > p { margin: 0; color: #808984; font-size: 10px; line-height: 1.6; }
+    .preview-question { max-width: 78%; margin: 22px 0 12px auto; padding: 10px 12px; border: 1px solid #e8edf8; border-radius: 10px 10px 3px 10px; background: #f6f8fd; color: #4a5861; font-size: 10px; line-height: 1.5; }
+    .preview-answer { display: flex; align-items: flex-start; gap: 8px; max-width: 90%; }
+    .preview-answer-mark { display: grid; width: 21px; height: 21px; flex: 0 0 21px; place-items: center; border-radius: 7px; background: #eff3e8; color: #677b4e; font-size: 9px; font-weight: 750; }
+    .preview-answer-copy { color: #58655d; font-size: 10px; line-height: 1.65; }
+    .preview-answer-copy strong { color: #37433b; }
+    .preview-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
+    .preview-tool { padding: 6px 8px; border: 1px solid #e8ebe4; border-radius: 6px; color: #758075; font-size: 8px; }
+    .preview-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; color: #a0a8a2; font-size: 8px; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 27px; }
+    .trust-pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 9px; border: 1px solid rgba(78, 93, 68, .12); border-radius: 7px; color: #64705e; font-size: 9px; font-weight: 590; }
 
-    .conversation { display: none; padding-top: 20px; }
-    .conversation.visible { display: block; }
-    .message { display: flex; gap: 11px; margin: 17px 0; }
-    .message-avatar { display: grid; width: 30px; height: 30px; flex: 0 0 30px; place-items: center; border-radius: 10px; background: #eff3e8; color: #576c41; font-size: 12px; font-weight: 750; }
-    .message.user .message-avatar { background: #eaf0ff; color: #4866bb; }
-    .message-body { min-width: 0; flex: 1; padding-top: 2px; }
-    .message-meta { margin-bottom: 5px; color: #889197; font-size: 10px; font-weight: 650; }
-    .message-text { color: #303a40; font-size: 13px; line-height: 1.75; overflow-wrap: anywhere; white-space: pre-wrap; }
-    .message-text strong { font-weight: 700; }
-    .message.user .message-text { color: #35414a; }
-    .answer-label { display: inline-flex; align-items: center; gap: 6px; margin-top: 9px; padding: 5px 8px; border-radius: 6px; background: #f2f5ec; color: #677557; font-size: 9px; font-weight: 650; }
-    .conversation-title { display: none; align-items: center; gap: 9px; margin-bottom: 20px; font-size: 18px; font-weight: 650; letter-spacing: -.025em; }
-    .conversation-title.visible { display: flex; }
-    .conversation-title span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .scroll-anchor { height: 1px; }
-    .footer-note { margin: 22px 0 0; color: #a0a7a5; font-size: 9px; text-align: center; line-height: 1.6; }
-    .toast { position: fixed; right: 22px; bottom: 20px; z-index: 20; max-width: min(380px, calc(100vw - 32px)); padding: 12px 15px; border: 1px solid #2c3942; border-radius: 10px; background: #17232c; color: white; box-shadow: var(--shadow); font-size: 12px; line-height: 1.5; opacity: 0; pointer-events: none; transform: translateY(8px); transition: .2s; }
-    .toast.show { opacity: 1; transform: translateY(0); }
-    .modal-backdrop { position: fixed; inset: 0; z-index: 30; display: none; align-items: center; justify-content: center; overflow: auto; padding: 20px; background: rgba(15, 24, 31, .54); backdrop-filter: blur(4px); }
-    .modal-backdrop.open { display: flex; }
-    .modal { width: min(100%, 700px); max-height: min(90vh, 780px); overflow: auto; padding: 25px; border: 1px solid #edf0eb; border-radius: 17px; background: #fff; box-shadow: var(--shadow); }
-    .modal-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 18px; }
-    .modal-header h2 { margin: 0; font-size: 21px; letter-spacing: -.035em; }
-    .modal-header p { margin: 6px 0 0; color: #79848a; font-size: 12px; line-height: 1.55; }
-    .modal-close { width: 32px; height: 32px; flex: 0 0 32px; border: 1px solid #e7eae8; border-radius: 9px; background: white; color: #677176; font-size: 18px; }
-    .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .plan-card { display: flex; flex-direction: column; min-height: 242px; padding: 16px; border: 1px solid #e7eae6; border-radius: 12px; }
-    .plan-card.featured { border-color: #bed58f; background: #f8fbf2; }
-    .plan-card h3 { margin: 0; font-size: 13px; }
-    .plan-price { margin: 13px 0 5px; font-size: 24px; font-weight: 720; letter-spacing: -.04em; }
-    .plan-price small { color: #87918d; font-size: 10px; font-weight: 500; letter-spacing: 0; }
-    .plan-card p { margin: 5px 0 15px; color: #7a8584; font-size: 10px; line-height: 1.6; }
-    .plan-card ul { display: grid; gap: 8px; margin: 0 0 15px; padding: 0; color: #626e6b; font-size: 10px; list-style: none; }
-    .plan-card li:before { margin-right: 7px; color: #718e4c; content: "✓"; }
-    .plan-select { width: 100%; margin-top: auto; padding: 9px; border: 1px solid #e1e6dd; border-radius: 8px; background: #fff; color: #3f4b47; font-size: 10px; font-weight: 650; }
-    .plan-card.featured .plan-select { border-color: #293832; background: #1d2a27; color: #fff; }
-    .modal-footnote { margin: 15px 0 0; padding: 10px 11px; border-radius: 8px; background: #f5f6f3; color: #7e8885; font-size: 10px; line-height: 1.6; }
-    .demo-profile { display: grid; gap: 12px; }
-    .demo-profile label { color: #677176; font-size: 11px; font-weight: 600; }
-    .demo-profile input { width: 100%; margin-top: 6px; padding: 11px; border: 1px solid #e1e5e3; border-radius: 8px; }
-    .profile-submit { padding: 11px; border: 0; border-radius: 8px; background: #1c292f; color: white; font-size: 12px; font-weight: 650; }
+    .section { padding: 78px 0; }
+    .section-muted { border-top: 1px solid #eeefea; border-bottom: 1px solid #eeefea; background: #f6f7f2; }
+    .section-head { max-width: 590px; margin-bottom: 29px; }
+    .section-head h2 { margin: 12px 0 9px; font-size: clamp(28px, 4vw, 40px); font-weight: 660; letter-spacing: -.05em; line-height: 1.1; }
+    .section-head p { margin: 0; color: #77827c; font-size: 13px; line-height: 1.75; }
+    .capability-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .capability { min-height: 194px; padding: 19px; border: 1px solid #e9ebe5; border-radius: 12px; background: #fff; }
+    .capability-icon { display: grid; width: 33px; height: 33px; place-items: center; border-radius: 9px; background: #f1f4eb; color: #647a4a; font-size: 16px; }
+    .capability h3 { margin: 20px 0 7px; font-size: 13px; font-weight: 680; }
+    .capability p { margin: 0; color: #808a85; font-size: 10px; line-height: 1.7; }
+    .capability .state { display: inline-block; margin-top: 11px; color: #83916f; font-size: 9px; font-weight: 670; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .step { padding-top: 13px; border-top: 1px solid #dde2d8; }
+    .step-number { color: #87986c; font-size: 10px; font-weight: 730; letter-spacing: .1em; }
+    .step h3 { margin: 15px 0 7px; font-size: 15px; font-weight: 670; }
+    .step p { max-width: 285px; margin: 0; color: #7d8782; font-size: 11px; line-height: 1.75; }
 
-    @media (max-width: 800px) {
-      .app { grid-template-columns: 218px minmax(0, 1fr); }
-      .sidebar { padding-right: 12px; padding-left: 12px; }
-      .topbar { padding-right: 24px; padding-left: 24px; }
-      .content { padding-right: 24px; padding-left: 24px; }
-      .mode-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pricing-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 26px; }
+    .pricing-head .section-head { margin: 0; }
+    .price-note { max-width: 230px; color: #89928d; font-size: 10px; line-height: 1.6; }
+    .price-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .price-card { display: flex; flex-direction: column; min-height: 320px; padding: 20px; border: 1px solid #e6e9e3; border-radius: 13px; background: #fff; }
+    .price-card.popular { border-color: #c7d7a9; background: #f8faf4; }
+    .price-name { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 700; }
+    .popular-label { color: #75875b; font-size: 8px; font-weight: 740; letter-spacing: .08em; }
+    .price { margin-top: 15px; font-size: 30px; font-weight: 720; letter-spacing: -.05em; }
+    .price small { color: #88928d; font-size: 10px; font-weight: 500; letter-spacing: 0; }
+    .price-desc { min-height: 34px; margin: 5px 0 16px; color: #808a84; font-size: 10px; line-height: 1.6; }
+    .price-features { display: grid; gap: 10px; margin: 0 0 18px; padding: 0; color: #647069; font-size: 10px; list-style: none; }
+    .price-features li:before { margin-right: 7px; color: #789253; content: "✓"; }
+    .price-card .button { width: 100%; margin-top: auto; }
+    .billing-note { margin: 14px 0 0; color: #929a95; font-size: 9px; line-height: 1.65; }
+
+    .faq-list { display: grid; gap: 8px; max-width: 760px; }
+    details { padding: 14px 16px; border: 1px solid #e8ebe6; border-radius: 9px; background: white; }
+    summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; cursor: pointer; color: #39453f; font-size: 11px; font-weight: 670; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary:after { color: #81916d; font-size: 16px; content: "+"; }
+    details[open] summary:after { content: "−"; }
+    details p { margin: 11px 20px 0 0; color: #76817b; font-size: 10px; line-height: 1.75; }
+    .bottom-cta { padding: 45px; border: 1px solid #e1e8d7; border-radius: 17px; background: linear-gradient(110deg, #f1f5e9, #f7f8f3); }
+    .bottom-cta h2 { max-width: 550px; margin: 12px 0; font-size: clamp(28px, 4vw, 39px); font-weight: 650; letter-spacing: -.05em; line-height: 1.1; }
+    .bottom-cta p { max-width: 430px; margin: 0; color: #768078; font-size: 12px; line-height: 1.7; }
+    .bottom-cta .button { margin-top: 19px; }
+    footer { padding: 23px 0 30px; border-top: 1px solid #eceee8; }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; color: #89928d; font-size: 9px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 15px; }
+    .footer-links a { text-decoration: none; }
+    .footer-links a:hover { color: #3d4d43; }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(310px, .9fr); gap: 34px; }
+      .capability-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    @media (max-width: 620px) {
-      .app { display: block; }
-      .sidebar { position: fixed; z-index: 15; top: 0; bottom: 0; left: 0; width: min(280px, 86vw); height: 100dvh; box-shadow: var(--shadow); transform: translateX(-105%); transition: transform .22s ease; }
-      .sidebar.open { transform: translateX(0); }
-      .mobile-menu { display: inline-grid; place-items: center; }
-      .topbar { height: 62px; padding: 0 17px; }
-      .topbar-left { gap: 8px; }
-      .topbar-right { gap: 7px; }
-      .demo-badge { padding: 7px 8px; font-size: 9px; }
-      .plan-chip { padding: 7px 9px; font-size: 10px; }
-      .content { padding: 27px 17px 24px; }
-      .welcome { padding: 24px 20px; }
-      .welcome:after { right: -130px; }
-      .welcome:before { right: -90px; }
-      .feature-strip { max-width: 310px; }
-      .mode-card { min-height: 96px; padding: 12px; }
-      .helper-note { align-items: flex-start; }
-      .plans { grid-template-columns: 1fr; }
-      .plan-card { min-height: auto; }
-      .plan-select { margin-top: 4px; }
-      .modal { padding: 19px; }
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 32px, 520px); }
+      .nav { min-height: 64px; }
+      .menu-button { display: inline-grid; }
+      .nav-links { position: absolute; top: 63px; right: 0; left: 0; display: none; padding: 13px 16px 16px; border-bottom: 1px solid var(--line); background: var(--paper); }
+      .nav-links.open { display: grid; gap: 2px; }
+      .nav-links a { display: flex; min-height: 44px; align-items: center; padding: 0 8px; border-radius: 7px; }
+      .nav-links a:hover { background: #f1f3eb; }
+      .nav-actions .button { min-height: 42px; padding: 0 11px; font-size: 10px; }
+      .nav-actions .button-outline { display: none; }
+      .hero { padding: 53px 0 52px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      h1 { max-width: 480px; font-size: clamp(42px, 13vw, 59px); }
+      .hero-copy { font-size: 13px; }
+      .preview-shell { width: min(100%, 450px); margin: 0 auto; transform: none; }
+      .preview-body { min-height: 270px; padding: 17px; }
+      .section { padding: 58px 0; }
+      .section-head h2 { font-size: 31px; }
+      .capability-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .capability { min-height: 185px; padding: 14px; }
+      .steps { grid-template-columns: 1fr; gap: 17px; }
+      .step { padding-top: 11px; }
+      .step h3 { margin-top: 9px; }
+      .pricing-head { display: block; }
+      .price-note { margin-top: 12px; }
+      .price-grid { grid-template-columns: 1fr; gap: 9px; }
+      .price-card { min-height: auto; padding: 17px; }
+      .price-desc { min-height: auto; }
+      .bottom-cta { padding: 26px 21px; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 390px) {
+      .wrap { width: calc(100% - 26px); }
+      .brand-caption { display: none; }
+      .nav { gap: 8px; }
+      .nav-actions { gap: 6px; }
+      .nav-actions .button { padding: 0 9px; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; }
+      .hero-actions .button { width: 100%; }
+      .capability-grid { grid-template-columns: 1fr; }
+      .capability { min-height: auto; }
+      .capability h3 { margin-top: 12px; }
+      .preview-body h2 { font-size: 20px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
@@ -189,490 +183,172 @@
   </style>
 </head>
 <body>
-  <div class="app">
-    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
-      <a class="brand" href="#" aria-label="Revexa AI home">
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="Revexa AI home">
         <span class="brand-mark" aria-hidden="true">r.</span>
         <span><span class="brand-name">REVEXA</span><span class="brand-caption">Intelligence, in one place</span></span>
       </a>
-      <button class="new-chat" id="newChat"><span aria-hidden="true">＋</span> New conversation</button>
-      <div class="side-label">Your workspace</div>
-      <nav class="nav-list" aria-label="Workspace">
-        <button class="nav-item active" data-mode="chat"><span class="nav-icon" aria-hidden="true">◉</span>AI chat</button>
-        <button class="nav-item" data-mode="research"><span class="nav-icon" aria-hidden="true">⌕</span>Research</button>
-        <button class="nav-item" data-mode="write"><span class="nav-icon" aria-hidden="true">✳</span>Writing studio</button>
-        <button class="nav-item" data-mode="documents"><span class="nav-icon" aria-hidden="true">▤</span>Documents</button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#capabilities">What you can do</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#plans">Plans</a>
+        <a href="#faq">FAQ</a>
       </nav>
-      <div class="side-label">Recent conversations</div>
-      <div class="history" id="history" aria-label="Recent conversations"></div>
-      <div class="side-spacer"></div>
-      <div class="upgrade-card">
-        <strong>A little more room to think</strong>
-        <p>Explore plans made for your everyday work.</p>
-        <button id="upgradeButton">See plans <span aria-hidden="true">→</span></button>
+      <div class="nav-actions">
+        <a class="button button-outline" href="app.html">Open workspace</a>
+        <a class="button button-dark" href="app.html#plans">Try it free <span aria-hidden="true">→</span></a>
+        <button class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">☰</button>
       </div>
-      <button class="account-button" id="accountButton" aria-label="Open account settings">
-        <span class="avatar" id="avatar">G</span>
-        <span class="account-copy"><span class="account-name" id="accountName">Guest workspace</span><span class="account-plan" id="accountPlan">Free preview</span></span>
-        <span class="account-arrow" aria-hidden="true">⌄</span>
-      </button>
-    </aside>
+    </div>
+  </header>
 
-    <main class="main">
-      <header class="topbar">
-        <div class="topbar-left">
-          <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation" aria-expanded="false">☰</button>
-          <div class="crumb">Workspace <span aria-hidden="true">/</span> <strong id="crumbLabel">AI chat</strong></div>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">One thoughtful workspace</span>
+          <h1>Room to think.<br>Space to make.</h1>
+          <p class="hero-copy">Bring a question, a rough draft, or a document. Revexa brings your everyday AI work into one clear, easy-to-use space.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="app.html">Explore your workspace <span aria-hidden="true">→</span></a>
+            <a class="button button-outline" href="#capabilities">See what you can do</a>
+          </div>
+          <div class="hero-note"><span aria-hidden="true">✳</span><span>Start with a free preview. No account or payment is required to try the local workspace.</span></div>
+          <div class="trust-row" aria-label="Product highlights">
+            <span class="trust-pill"><span aria-hidden="true">◉</span> Chat &amp; create</span>
+            <span class="trust-pill"><span aria-hidden="true">⌕</span> Research planning</span>
+            <span class="trust-pill"><span aria-hidden="true">▤</span> Read documents</span>
+          </div>
         </div>
-        <div class="topbar-right">
-          <span class="demo-badge" id="connectionBadge"><span class="demo-dot" aria-hidden="true"></span>DEMO WORKSPACE</span>
-          <button class="plan-chip" id="planButton">Free plan</button>
+        <div class="preview-shell" aria-label="Illustrative Revexa workspace preview">
+          <div class="preview-top">
+            <span class="preview-brand"><span class="preview-mark" aria-hidden="true">r.</span> REVEXA WORKSPACE</span>
+            <span class="preview-chip">Illustrative preview</span>
+          </div>
+          <div class="preview-body">
+            <div class="preview-kicker">A CALMER WAY TO GET THINGS DONE</div>
+            <h2>What should we figure out?</h2>
+            <p>A shared home for ideas, writing, and the details that matter.</p>
+            <div class="preview-question">Help me turn this idea into a simple first step.</div>
+            <div class="preview-answer">
+              <span class="preview-answer-mark" aria-hidden="true">r.</span>
+              <div class="preview-answer-copy"><strong>Start with the outcome.</strong> Name what “done” looks like, then choose one small action you can take today.</div>
+            </div>
+            <div class="preview-tools"><span class="preview-tool">◉ Chat</span><span class="preview-tool">✳ Write</span><span class="preview-tool">▤ Documents</span><span class="preview-tool">⌕ Research</span></div>
+          </div>
+          <div class="preview-foot"><span>Original Revexa design</span><span>Local preview</span></div>
         </div>
-      </header>
-
-      <div class="content">
-        <section class="welcome" id="welcome">
-          <div class="eyebrow">A calmer way to get things done</div>
-          <h1 id="welcomeTitle">What should we figure out today?</h1>
-          <p id="welcomeCopy">Think out loud, explore a question, or bring a document. Your tools and ideas, together in one clear space.</p>
-          <div class="feature-strip" aria-label="Workspace capabilities">
-            <span class="feature-tag"><span aria-hidden="true">✳</span> Chat &amp; create</span>
-            <span class="feature-tag"><span aria-hidden="true">⌕</span> Research</span>
-            <span class="feature-tag"><span aria-hidden="true">▤</span> Read documents</span>
-          </div>
-        </section>
-
-        <section class="workspace" id="workspace">
-          <div class="section-heading"><h2>Choose a way to begin</h2><span>Switch anytime</span></div>
-          <div class="mode-grid" role="group" aria-label="Choose a workspace">
-            <button class="mode-card selected" data-mode="chat"><span class="mode-symbol" aria-hidden="true">◉</span><strong>Ask anything</strong><small>Explore ideas and questions</small></button>
-            <button class="mode-card" data-mode="research"><span class="mode-symbol" aria-hidden="true">⌕</span><strong>Research a topic</strong><small>Build a clearer picture</small></button>
-            <button class="mode-card" data-mode="write"><span class="mode-symbol" aria-hidden="true">✳</span><strong>Create something</strong><small>Draft, refine, and shape</small></button>
-            <button class="mode-card" data-mode="documents"><span class="mode-symbol" aria-hidden="true">▤</span><strong>Read a document</strong><small>Bring a PDF or text file</small></button>
-          </div>
-        </section>
-
-        <div class="conversation-title" id="conversationTitle"><span aria-hidden="true">◉</span><span id="conversationTitleText">Conversation</span></div>
-        <section class="conversation" id="conversation" aria-live="polite" aria-label="Conversation"></section>
-        <div class="scroll-anchor" id="scrollAnchor"></div>
-
-        <section class="composer-wrap" aria-label="Message composer">
-          <div class="composer">
-            <div class="attachment" id="attachment">
-              <span aria-hidden="true">▤</span><span class="attachment-name" id="attachmentName"></span>
-              <button class="remove-file" id="removeFile" aria-label="Remove document">×</button>
-            </div>
-            <textarea id="question" rows="2" placeholder="Ask a question, explore an idea, or start a draft..." aria-label="Your message"></textarea>
-            <div class="composer-tools">
-              <div class="tool-group">
-                <button class="tool-button" id="attachButton"><span aria-hidden="true">＋</span> Add a document</button>
-                <input type="file" id="fileInput" accept=".txt,.md,.csv,.pdf,text/plain,text/markdown,text/csv,application/pdf" hidden>
-                <span class="crumb" id="activeModeLabel">Chat</span>
-              </div>
-              <button class="send-button" id="sendButton" aria-label="Send message"><span aria-hidden="true">↑</span></button>
-            </div>
-          </div>
-          <div class="helper-note"><span>Demo replies are local previews. Connect <code>/api/chat</code> for live AI.</span><span>Files stay in this browser.</span></div>
-          <div class="suggestions" id="suggestions"></div>
-        </section>
-        <p class="footer-note">Revexa AI is a preview experience. Don’t enter sensitive information until secure sign-in and data controls are configured.</p>
       </div>
-    </main>
-  </div>
+    </section>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <div class="modal-backdrop" id="plansModal" role="presentation">
-    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="plansTitle">
-      <div class="modal-header"><div><h2 id="plansTitle">One plan for your whole workspace</h2><p>Start free. Upgrade when you need more room. All prices are in Indian rupees.</p></div><button class="modal-close" data-close aria-label="Close">×</button></div>
-      <div class="plans">
-        <article class="plan-card">
-          <h3>Free</h3><div class="plan-price">₹0 <small>/ month</small></div><p>A useful place to start exploring.</p>
-          <ul><li>Chat and writing previews</li><li>Up to 5 documents / month</li><li>Personal workspace</li></ul>
-          <button class="plan-select" data-plan="Free">Your current plan</button>
-        </article>
-        <article class="plan-card featured">
-          <h3>Plus <span style="color:#768b54;font-size:9px"> · MOST POPULAR</span></h3><div class="plan-price">₹299 <small>/ month</small></div><p>More space for everyday work.</p>
-          <ul><li>Everything in Free</li><li>Expanded usage allowance</li><li>Longer document sessions</li></ul>
-          <button class="plan-select" data-plan="Plus">Choose Plus</button>
-        </article>
-        <article class="plan-card">
-          <h3>Pro</h3><div class="plan-price">₹699 <small>/ month</small></div><p>For focused, frequent work.</p>
-          <ul><li>Everything in Plus</li><li>Higher usage allowance</li><li>Priority feature access</li></ul>
-          <button class="plan-select" data-plan="Pro">Choose Pro</button>
-        </article>
+    <section class="section section-muted" id="capabilities">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">A useful place to begin</span>
+          <h2>Your work, in a few clear modes.</h2>
+          <p>Move from a question to a draft or a document without learning a different tool for every task.</p>
+        </div>
+        <div class="capability-grid">
+          <article class="capability"><span class="capability-icon" aria-hidden="true">◉</span><h3>Talk it through</h3><p>Explore a question, organize your thinking, and find a helpful next step.</p><span class="state">Chat preview available</span></article>
+          <article class="capability"><span class="capability-icon" aria-hidden="true">✳</span><h3>Find your words</h3><p>Shape a first draft, rewrite a paragraph, or try a different tone.</p><span class="state">Writing preview available</span></article>
+          <article class="capability"><span class="capability-icon" aria-hidden="true">⌕</span><h3>Plan your research</h3><p>Make a focused brief and decide what evidence you need to look for.</p><span class="state">Live web sources not connected yet</span></article>
+          <article class="capability"><span class="capability-icon" aria-hidden="true">▤</span><h3>Read the details</h3><p>Bring a PDF or text file and explore its extracted text in your browser.</p><span class="state">Local document preview available</span></article>
+        </div>
       </div>
-      <p class="modal-footnote">Plan selection is a local preview only; no charge is made. Payment processing, taxes, and subscription management need a configured billing provider before launch.</p>
     </section>
-  </div>
 
-  <div class="modal-backdrop" id="accountModal" role="presentation">
-    <section class="modal" style="max-width:410px" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
-      <div class="modal-header"><div><h2 id="accountTitle">Your Revexa workspace</h2><p>Personalize this preview on this device.</p></div><button class="modal-close" data-close aria-label="Close">×</button></div>
-      <form class="demo-profile" id="profileForm">
-        <label for="profileName">Display name<input id="profileName" name="name" maxlength="40" placeholder="Your name" autocomplete="nickname"></label>
-        <button class="profile-submit" type="submit">Save preview profile</button>
-      </form>
-      <p class="modal-footnote">This is not account registration. Secure login, account recovery, and cross-device sync need an authentication provider and backend.</p>
+    <section class="section" id="how-it-works">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Easy to get started</span>
+          <h2>From “I’m not sure” to a next step.</h2>
+          <p>No complicated setup for the preview. Open the workspace and start with whatever is on your mind.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><span class="step-number">01 / BRING A THOUGHT</span><h3>Start with what you have</h3><p>Ask a question, paste a rough idea, or choose the kind of help you need.</p></article>
+          <article class="step"><span class="step-number">02 / CHOOSE YOUR SPACE</span><h3>Work in a helpful mode</h3><p>Switch between chat, writing, research planning, and document reading.</p></article>
+          <article class="step"><span class="step-number">03 / KEEP GOING</span><h3>Take a useful next step</h3><p>Save your local conversation and return to it in this browser.</p></article>
+        </div>
+      </div>
     </section>
-  </div>
 
+    <section class="section section-muted" id="plans">
+      <div class="wrap">
+        <div class="pricing-head">
+          <div class="section-head">
+            <span class="eyebrow">Simple Indian pricing</span>
+            <h2>Start free. Grow when you’re ready.</h2>
+            <p>One plan for your Revexa workspace, with room to choose what fits.</p>
+          </div>
+          <p class="price-note">Prices shown in INR per month. Choose a preview plan inside the workspace.</p>
+        </div>
+        <div class="price-grid">
+          <article class="price-card"><div class="price-name">Free</div><div class="price">₹0 <small>/ month</small></div><p class="price-desc">A comfortable place to start exploring.</p><ul class="price-features"><li>Chat and writing previews</li><li>Browser-local conversation history</li><li>No payment required to explore</li></ul><a class="button button-outline" href="app.html#plans">Start for free</a></article>
+          <article class="price-card popular"><div class="price-name">Plus <span class="popular-label">MOST POPULAR</span></div><div class="price">₹299 <small>/ month</small></div><p class="price-desc">More room for everyday work.</p><ul class="price-features"><li>Everything in Free</li><li>Expanded usage allowance (planned)</li><li>Longer document sessions (planned)</li></ul><a class="button button-dark" href="app.html#plans">Preview Plus</a></article>
+          <article class="price-card"><div class="price-name">Pro</div><div class="price">₹699 <small>/ month</small></div><p class="price-desc">For focused, frequent work.</p><ul class="price-features"><li>Everything in Plus</li><li>Higher usage allowance (planned)</li><li>Priority feature access (planned)</li></ul><a class="button button-outline" href="app.html#plans">Preview Pro</a></article>
+        </div>
+        <p class="billing-note">Plan selection is a non-billable preview. Subscriptions, usage limits, taxes, and payment processing are not live yet; no payment is collected.</p>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Good to know</span>
+          <h2>A few honest answers.</h2>
+        </div>
+        <div class="faq-list">
+          <details><summary>Is live AI connected right now?</summary><p>The local workspace works without an AI account and provides labeled demo replies. A compatible AI provider can be configured on the local backend; no provider credentials are included in this project.</p></details>
+          <details><summary>Does research search the web?</summary><p>Not yet. Research mode helps plan what to investigate, but live web search and citations are not connected. Revexa will say so rather than inventing sources.</p></details>
+          <details><summary>Can I analyze a PDF?</summary><p>You can extract PDF text locally in the browser, then preview a document-grounded workflow. When an AI provider is configured, document text is sent to that provider only after you submit a question. Avoid sensitive documents in this preview.</p></details>
+          <details><summary>Can I create an account or pay for a plan?</summary><p>Not yet. Profiles and plans are local previews and do not provide secure sign-in or take payment. Authentication, billing, and production privacy controls need to be configured before launch.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="bottom-cta">
+          <span class="eyebrow">Your next thought can start here</span>
+          <h2>A little more space for the things you want to do.</h2>
+          <p>Open the Revexa workspace and take a look around. The preview runs in your browser and doesn’t require sign-in.</p>
+          <a class="button button-dark" href="app.html">Open the workspace <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">r.</span><span class="brand-name">REVEXA</span></a>
+      <div class="footer-links"><a href="#capabilities">Capabilities</a><a href="#plans">Plans</a><a href="app.html">Open workspace</a></div>
+      <span>© 2027 Revexa AI · Preview</span>
+    </div>
+  </footer>
   <script>
     (() => {
-      "use strict";
-      const $ = (selector) => document.querySelector(selector);
-      const modes = {
-        chat: { label: "AI chat", short: "Chat", title: "What should we figure out today?", copy: "Think out loud, explore a question, or bring a document. Your tools and ideas, together in one clear space.", placeholder: "Ask a question, explore an idea, or start a draft...", prompts: ["Explain a tricky idea in simple terms", "Help me plan my week", "What are some fresh ideas for my project?"] },
-        research: { label: "Research", short: "Research", title: "Get curious. Find your next question.", copy: "Shape a focused research brief, map what to investigate, and spot the questions worth asking next.", placeholder: "What topic would you like to explore?", prompts: ["Compare two approaches to learning", "Outline a research brief on clean energy", "What questions should I ask about this topic?"] },
-        write: { label: "Writing studio", short: "Writing", title: "A blank page is a place to begin.", copy: "Find the right words, adjust the tone, and turn a rough thought into a useful first draft.", placeholder: "What would you like to write or refine?", prompts: ["Draft a warm, concise project update", "Make this paragraph clearer", "Brainstorm names for a new idea"] },
-        documents: { label: "Documents", short: "Documents", title: "Bring the details. Find the signal.", copy: "Add a PDF or text document, then ask for a summary, key ideas, or a closer look at specific details.", placeholder: "Add a document, then ask a question about it...", prompts: ["Summarize this document", "What are the key takeaways?", "Find the main dates and decisions"] }
-      };
-      const storage = {
-        get(key, fallback) {
-          try { const value = localStorage.getItem(key); return value ? JSON.parse(value) : fallback; }
-          catch { return fallback; }
-        },
-        set(key, value) {
-          try { localStorage.setItem(key, JSON.stringify(value)); return true; }
-          catch { return false; }
-        }
-      };
-      const state = {
-        mode: "chat",
-        sessions: storage.get("revexa.sessions", []),
-        activeId: null,
-        messages: [],
-        plan: storage.get("revexa.plan", "Free"),
-        name: storage.get("revexa.name", ""),
-        fileName: "",
-        documentText: "",
-        fileBusy: false,
-        toastTimer: null
-      };
-      const question = $("#question");
-
-      function notify(message) {
-        const toast = $("#toast");
-        toast.textContent = message;
-        toast.classList.add("show");
-        window.clearTimeout(state.toastTimer);
-        state.toastTimer = window.setTimeout(() => toast.classList.remove("show"), 3600);
-      }
-
-      function saveState() {
-        storage.set("revexa.sessions", state.sessions);
-        storage.set("revexa.plan", state.plan);
-        storage.set("revexa.name", state.name);
-      }
-
-      function setMode(mode) {
-        if (!modes[mode]) return;
-        state.mode = mode;
-        const config = modes[mode];
-        $("#crumbLabel").textContent = config.label;
-        $("#activeModeLabel").textContent = config.short;
-        question.placeholder = config.placeholder;
-        $("#welcomeTitle").textContent = config.title;
-        $("#welcomeCopy").textContent = config.copy;
-        document.querySelectorAll("[data-mode]").forEach((button) => {
-          const selected = button.dataset.mode === mode;
-          button.classList.toggle(button.classList.contains("nav-item") ? "active" : "selected", selected);
-          if (button.classList.contains("nav-item")) button.setAttribute("aria-current", selected ? "page" : "false");
-        });
-        $("#suggestions").replaceChildren();
-        config.prompts.forEach((prompt) => {
-          const button = document.createElement("button");
-          button.className = "suggestion";
-          button.type = "button";
-          button.textContent = prompt;
-          button.addEventListener("click", () => { question.value = prompt; question.focus(); });
-          $("#suggestions").append(button);
-        });
-      }
-
-      function renderHistory() {
-        const history = $("#history");
-        history.replaceChildren();
-        state.sessions.slice(0, 12).forEach((session) => {
-          const button = document.createElement("button");
-          button.className = "history-item" + (session.id === state.activeId ? " active" : "");
-          button.type = "button";
-          button.textContent = session.title;
-          button.title = session.title;
-          button.addEventListener("click", () => openSession(session.id));
-          history.append(button);
-        });
-      }
-
-      function updateProfile() {
-        const name = state.name.trim();
-        $("#accountName").textContent = name || "Guest workspace";
-        $("#avatar").textContent = name ? Array.from(name)[0].toUpperCase() : "G";
-        $("#accountPlan").textContent = state.plan === "Free" ? "Free preview" : state.plan + " preview · billing off";
-        $("#planButton").textContent = state.plan + " plan";
-        document.querySelectorAll(".plan-select").forEach((button) => {
-          button.textContent = button.dataset.plan === state.plan ? "Your current plan" : "Choose " + button.dataset.plan;
-        });
-      }
-
-      function updateConversation() {
-        const hasMessages = state.messages.length > 0;
-        $("#welcome").hidden = hasMessages;
-        $("#workspace").hidden = hasMessages;
-        $("#conversation").classList.toggle("visible", hasMessages);
-        $("#conversationTitle").classList.toggle("visible", hasMessages);
-        $("#conversationTitleText").textContent = state.sessions.find((session) => session.id === state.activeId)?.title || "Conversation";
-        const container = $("#conversation");
-        container.replaceChildren();
-        state.messages.forEach((message) => {
-          const row = document.createElement("article");
-          row.className = "message " + (message.role === "user" ? "user" : "assistant");
-          const avatar = document.createElement("div");
-          avatar.className = "message-avatar";
-          avatar.setAttribute("aria-hidden", "true");
-          avatar.textContent = message.role === "user" ? (state.name ? Array.from(state.name)[0].toUpperCase() : "Y") : "r.";
-          const body = document.createElement("div");
-          body.className = "message-body";
-          const meta = document.createElement("div");
-          meta.className = "message-meta";
-          meta.textContent = message.role === "user" ? (state.name || "You") : "Revexa";
-          const text = document.createElement("div");
-          text.className = "message-text";
-          text.textContent = message.content;
-          body.append(meta, text);
-          if (message.role !== "user") {
-            const label = document.createElement("span");
-            label.className = "answer-label";
-            label.textContent = message.source === "api" ? "Connected AI response" : message.source === "error" ? "Request failed" : "Local demo preview";
-            body.append(label);
-          }
-          row.append(avatar, body);
-          container.append(row);
-        });
-        renderHistory();
-      }
-
-      function persistSession() {
-        if (!state.messages.length) return;
-        const firstPrompt = state.messages.find((message) => message.role === "user")?.content || "New conversation";
-        const title = firstPrompt.length > 43 ? firstPrompt.slice(0, 40) + "…" : firstPrompt;
-        const existing = state.sessions.find((session) => session.id === state.activeId);
-        const id = state.activeId || (globalThis.crypto && typeof globalThis.crypto.randomUUID === "function" ? globalThis.crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
-        const session = { id, title, mode: state.mode, messages: state.messages.slice(-30), updatedAt: Date.now() };
-        state.activeId = session.id;
-        if (existing) Object.assign(existing, session);
-        else state.sessions.unshift(session);
-        state.sessions.sort((a, b) => b.updatedAt - a.updatedAt);
-        state.sessions = state.sessions.slice(0, 12);
-        saveState();
-      }
-
-      function openSession(id) {
-        const session = state.sessions.find((item) => item.id === id);
-        if (!session) return;
-        state.activeId = session.id;
-        state.messages = Array.isArray(session.messages) ? session.messages : [];
-        state.documentText = "";
-        state.fileName = "";
-        $("#attachment").classList.remove("show");
-        setMode(modes[session.mode] ? session.mode : "chat");
-        updateConversation();
-        $("#sidebar").classList.remove("open");
-        $("#mobileMenu").setAttribute("aria-expanded", "false");
-      }
-
-      function startNewChat() {
-        state.activeId = null;
-        state.messages = [];
-        state.documentText = "";
-        state.fileName = "";
-        state.mode = "chat";
-        question.value = "";
-        $("#attachment").classList.remove("show");
-        $("#fileInput").value = "";
-        setMode("chat");
-        updateConversation();
-        $("#sidebar").classList.remove("open");
-        $("#mobileMenu").setAttribute("aria-expanded", "false");
-        question.focus();
-      }
-
-      function localPreview(prompt) {
-        if (state.mode === "research") {
-          return "A focused starting point for: “" + prompt + "”\n\nLive web search and source citations are not connected in this preview, so I can’t verify current claims. To turn this into a research brief, define the question, compare at least two independent sources, check publication dates, and note what evidence would change the conclusion.\n\nTry narrowing the scope by audience, region, or timeframe.";
-        }
-        if (state.mode === "write") {
-          return "Here’s a first-pass structure for “" + prompt + "”:\n\n• Open with the main point in one clear sentence.\n• Add the context your reader needs, then one concrete detail.\n• Close with a specific next step or takeaway.\n\nThis is a local writing preview, not a live AI-generated draft. Connect an AI provider to generate and refine original copy.";
-        }
-        if (state.mode === "documents") {
-          if (!state.documentText) return "Add a text or PDF file first, and I’ll use its extracted text for a local preview. Live document analysis is available when an AI provider is connected.";
-          const text = state.documentText;
-          const sentences = text.split(/(?<=[.!?])\s+/).map((part) => part.trim()).filter((part) => part.length > 30);
-          const excerpt = (sentences.length ? sentences.slice(0, 3) : [text.slice(0, 720)]).join("\n\n");
-          return "Local reading preview for “" + state.fileName + "”\n\n" + excerpt.slice(0, 1400) + (text.length > 1400 ? "…" : "") + "\n\nThis preview shows extracted text, not an AI summary. Connect an AI provider for document-grounded answers.";
-        }
-        return "A useful way to approach “" + prompt + "” is to start with the outcome you want, then break it into a few smaller questions.\n\n1. What do you already know?\n2. What is the most important thing to decide or understand?\n3. What small next step would make progress visible?\n\nThis is a local demo reply. Connect an AI provider at /api/chat to enable live, personalized responses.";
-      }
-
-      async function getReply(prompt) {
-        let response;
-        try {
-          response = await fetch("/api/chat", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ question: prompt, mode: state.mode, documentText: state.documentText.slice(0, 50000) })
-          });
-        } catch { /* The local preview remains usable when no API server is configured. */ }
-        if (!response) return { content: localPreview(prompt), source: "demo" };
-        const contentType = response.headers.get("content-type") || "";
-        let data;
-        if (contentType.includes("application/json")) {
-          try { data = await response.json(); }
-          catch { throw new Error("The AI service returned an invalid response."); }
-        }
-        if (!response.ok) {
-          if (data?.code === "ai_not_configured") return { content: localPreview(prompt), source: "demo" };
-          throw new Error(data?.error || "The AI service could not complete this request.");
-        }
-        if (typeof data?.answer === "string" && data.answer.trim()) return { content: data.answer.trim(), source: "api" };
-        throw new Error("The AI service returned an unsupported response.");
-      }
-
-      async function sendMessage() {
-        const prompt = question.value.trim();
-        if (!prompt || state.fileBusy) return;
-        const requestMode = state.mode;
-        state.messages.push({ role: "user", content: prompt });
-        question.value = "";
-        $("#sendButton").disabled = true;
-        persistSession();
-        updateConversation();
-        const placeholder = { role: "assistant", content: "Putting a few thoughts together…", source: "demo", pending: true };
-        state.messages.push(placeholder);
-        updateConversation();
-        $("#scrollAnchor").scrollIntoView({ behavior: "smooth", block: "end" });
-        const requestSessionId = state.activeId;
-        let reply;
-        try {
-          reply = await getReply(prompt);
-        } catch (error) {
-          reply = { content: "I couldn’t complete that request: " + error.message, source: "error" };
-        }
-        if (state.activeId !== requestSessionId || state.mode !== requestMode) {
-          $("#sendButton").disabled = false;
-          return;
-        }
-        const index = state.messages.indexOf(placeholder);
-        if (index >= 0) state.messages[index] = { role: "assistant", ...reply };
-        $("#connectionBadge").innerHTML = '<span class="demo-dot" aria-hidden="true"></span>' + (reply.source === "api" ? "AI CONNECTED" : "DEMO WORKSPACE");
-        persistSession();
-        updateConversation();
-        $("#sendButton").disabled = false;
-        $("#scrollAnchor").scrollIntoView({ behavior: "smooth", block: "end" });
-      }
-
-      async function loadPdf(file) {
-        if (!window.pdfjsLib) {
-          await new Promise((resolve, reject) => {
-            const script = document.createElement("script");
-            script.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
-            script.onload = resolve;
-            script.onerror = () => reject(new Error("Could not load the PDF reader. Check your connection and try a text file instead."));
-            document.head.append(script);
-          });
-          window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-        }
-        const bytes = new Uint8Array(await file.arrayBuffer());
-        const pdf = await window.pdfjsLib.getDocument({ data: bytes }).promise;
-        const pages = [];
-        for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
-          const page = await pdf.getPage(pageNumber);
-          const content = await page.getTextContent();
-          pages.push(content.items.map((item) => item.str || "").join(" "));
-          if (pages.join(" ").length >= 50000) break;
-        }
-        return pages.join("\n\n").slice(0, 50000);
-      }
-
-      async function handleFile(file) {
-        if (!file) return;
-        if (file.size > 5 * 1024 * 1024) { notify("Please choose a document smaller than 5 MB."); return; }
-        const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
-        const isText = /\.(txt|md|csv)$/i.test(file.name) || file.type.startsWith("text/");
-        if (!isPdf && !isText) { notify("Choose a PDF, TXT, Markdown, or CSV document."); return; }
-        state.fileBusy = true;
-        $("#attachButton").disabled = true;
-        $("#attachmentName").textContent = "Reading " + file.name + "…";
-        $("#attachment").classList.add("show");
-        try {
-          const extracted = isPdf ? await loadPdf(file) : await file.text();
-          if (!extracted.trim()) throw new Error("No readable text was found in that file.");
-          state.fileName = file.name;
-          state.documentText = extracted.slice(0, 50000);
-          $("#attachmentName").textContent = file.name + " · text extracted locally";
-          setMode("documents");
-          notify("Document text is ready in this browser. Add a question to explore it.");
-        } catch (error) {
-          state.fileName = "";
-          state.documentText = "";
-          $("#attachment").classList.remove("show");
-          notify(error.message || "Could not read this document.");
-        } finally {
-          state.fileBusy = false;
-          $("#attachButton").disabled = false;
-          $("#fileInput").value = "";
-        }
-      }
-
-      document.querySelectorAll("[data-mode]").forEach((button) => button.addEventListener("click", () => { startNewChat(); setMode(button.dataset.mode); }));
-      $("#newChat").addEventListener("click", startNewChat);
-      $("#sendButton").addEventListener("click", sendMessage);
-      question.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); sendMessage(); }
+      const menuButton = document.getElementById("menuButton");
+      const navLinks = document.getElementById("navLinks");
+      menuButton.addEventListener("click", () => {
+        const open = navLinks.classList.toggle("open");
+        menuButton.setAttribute("aria-expanded", String(open));
+        menuButton.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
       });
-      $("#attachButton").addEventListener("click", () => $("#fileInput").click());
-      $("#fileInput").addEventListener("change", (event) => handleFile(event.target.files[0]));
-      $("#removeFile").addEventListener("click", () => {
-        state.fileName = "";
-        state.documentText = "";
-        $("#attachment").classList.remove("show");
-        notify("Document removed from this session.");
-      });
-      $("#mobileMenu").addEventListener("click", () => {
-        const open = $("#sidebar").classList.toggle("open");
-        $("#mobileMenu").setAttribute("aria-expanded", String(open));
-      });
-      $("#upgradeButton").addEventListener("click", () => $("#plansModal").classList.add("open"));
-      $("#planButton").addEventListener("click", () => $("#plansModal").classList.add("open"));
-      $("#accountButton").addEventListener("click", () => {
-        $("#profileName").value = state.name;
-        $("#accountModal").classList.add("open");
-      });
-      document.querySelectorAll("[data-close]").forEach((button) => button.addEventListener("click", () => button.closest(".modal-backdrop").classList.remove("open")));
-      document.querySelectorAll(".modal-backdrop").forEach((backdrop) => backdrop.addEventListener("click", (event) => { if (event.target === backdrop) backdrop.classList.remove("open"); }));
-      document.querySelectorAll(".plan-select").forEach((button) => button.addEventListener("click", () => {
-        if (button.dataset.plan === state.plan) return;
-        state.plan = button.dataset.plan;
-        saveState();
-        updateProfile();
-        $("#plansModal").classList.remove("open");
-        notify("You're previewing the " + state.plan + " plan. Billing isn't connected yet.");
-      }));
-      $("#profileForm").addEventListener("submit", (event) => {
-        event.preventDefault();
-        state.name = $("#profileName").value.trim();
-        saveState();
-        updateProfile();
-        $("#accountModal").classList.remove("open");
-        notify("Preview profile saved on this device.");
+      navLinks.addEventListener("click", (event) => {
+        if (event.target.closest("a")) {
+          navLinks.classList.remove("open");
+          menuButton.setAttribute("aria-expanded", "false");
+          menuButton.setAttribute("aria-label", "Open navigation");
+        }
       });
       document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") document.querySelectorAll(".modal-backdrop.open").forEach((modal) => modal.classList.remove("open"));
+        if (event.key === "Escape") {
+          navLinks.classList.remove("open");
+          menuButton.setAttribute("aria-expanded", "false");
+          menuButton.setAttribute("aria-label", "Open navigation");
+        }
       });
-
-      updateProfile();
-      setMode("chat");
-      renderHistory();
     })();
   </script>
 </body>
