@@ -38,6 +38,10 @@ SYSTEM_PROMPTS = {
 }
 
 
+class ProviderAuthenticationError(RuntimeError):
+    pass
+
+
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, request, file_pointer, code, message, headers, new_url):
         return None
@@ -145,12 +149,18 @@ def _complete_with_provider(
         with opener.open(request, timeout=timeout) as response:
             result = json.loads(response.read(1_000_000).decode("utf-8"))
     except urllib.error.HTTPError as error:
+        status = error.code
         error.close()
-        raise RuntimeError("The configured AI provider rejected the request.") from error
+        if status in {401, 403}:
+            raise ProviderAuthenticationError(
+                "The AI provider rejected its configured credentials or access. "
+                "Check the server-side API key, provider account permissions, and provider URL."
+            ) from None
+        raise RuntimeError("The configured AI provider rejected the request.") from None
     except (urllib.error.URLError, TimeoutError, OSError) as error:
-        raise RuntimeError("The configured AI provider could not be reached.") from error
+        raise RuntimeError("The configured AI provider could not be reached.") from None
     except (UnicodeDecodeError, json.JSONDecodeError) as error:
-        raise RuntimeError("The configured AI provider returned an invalid response.") from error
+        raise RuntimeError("The configured AI provider returned an invalid response.") from None
 
     try:
         answer = result["choices"][0]["message"]["content"]
@@ -287,8 +297,17 @@ class RevexaHandler(SimpleHTTPRequestHandler):
             answer = _complete_with_provider(
                 question.strip(), mode, document_text, config, requested_model
             )
+        except ProviderAuthenticationError as error:
+            self._send_json(
+                502,
+                {"error": str(error), "code": "provider_auth_failed"},
+            )
+            return
         except RuntimeError as error:
-            self._send_json(502, {"error": str(error), "code": "provider_request_failed"})
+            self._send_json(
+                502,
+                {"error": str(error), "code": "provider_request_failed"},
+            )
             return
         self._send_json(200, {"answer": answer})
 

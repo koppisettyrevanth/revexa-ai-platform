@@ -571,6 +571,17 @@
         return "A useful way to approach “" + prompt + "” is to start with the outcome you want, then break it into a few smaller questions.\n\n1. What do you already know?\n2. What is the most important thing to decide or understand?\n3. What small next step would make progress visible?\n\nThis is a local demo reply. Connect an AI provider at /api/chat to enable live, personalized responses.";
       }
 
+      function safeRequestError(code) {
+        const messages = {
+          provider_auth_failed: "The AI provider rejected its configured credentials or access. Check the server-side API key, provider account permissions, and provider URL. The key is not shown here.",
+          provider_configuration_invalid: "The AI provider configuration is invalid. Check the server settings and restart the server.",
+          provider_request_failed: "The AI provider could not complete this request. Check its configuration and status.",
+          search_not_configured: "Live research is unavailable because no web-search provider is configured. No web sources were searched.",
+          invalid_model: "That model is not configured on the server. Choose an available model and try again."
+        };
+        return messages[code] || "The AI service could not complete this request.";
+      }
+
       async function getReply(prompt) {
         let response;
         try {
@@ -589,7 +600,7 @@
         }
         if (!response.ok) {
           if (data?.code === "ai_not_configured") return { content: localPreview(prompt), source: "demo" };
-          throw new Error(data?.error || "The AI service could not complete this request.");
+          throw new Error(safeRequestError(data?.code));
         }
         if (typeof data?.answer === "string" && data.answer.trim()) return { content: data.answer.trim(), source: "api" };
         throw new Error("The AI service returned an unsupported response.");
