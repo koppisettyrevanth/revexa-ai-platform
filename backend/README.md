@@ -12,13 +12,15 @@ Without AI configuration, chat, writing, and document requests return `503` with
 
 ```powershell
 $env:REVEXA_AI_API_KEY = "your-provider-key"
-$env:REVEXA_AI_MODEL = "your-model-id"
+$env:REVEXA_AI_MODEL = "your-default-model-id"
+# Optional allowlist of additional models shown in the workspace selector
+$env:REVEXA_AI_MODELS = "another-model-id,third-model-id"
 # Optional; defaults to https://api.openai.com/v1
 $env:REVEXA_AI_BASE_URL = "https://your-provider.example/v1"
 python backend/server.py
 ```
 
-The key is read only by the backend and is never returned by `/api/health` or sent to the browser. The backend accepts only HTTPS provider URLs, except HTTP URLs resolving to loopback for local tests. It bounds request size, prompt length, document context, and provider timeout. Document text is treated as untrusted reference material in the model prompt.
+The key is read only by the backend and is never returned by `/api/health` or sent to the browser. `/api/health` returns the configured model IDs so the workspace can offer only server-approved options; chat requests reject any model not in that allowlist. The backend accepts only HTTPS provider URLs, except HTTP URLs on loopback for local tests. It bounds request size, prompt length, document context, and provider timeout. Document text is treated as untrusted reference material in the model prompt.
 
 Research requests fail closed with `search_not_configured`; this server does not search the web or invent citations. Choose and configure a search provider and implement source retrieval/citation handling before enabling live research.
 

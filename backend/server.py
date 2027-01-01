@@ -17,6 +17,8 @@ ROOT = Path(__file__).resolve().parent.parent
 MAX_BODY_BYTES = 250_000
 MAX_QUESTION_CHARS = 8_000
 MAX_DOCUMENT_CHARS = 50_000
+MAX_CONFIGURED_MODELS = 8
+MAX_MODEL_NAME_CHARS = 128
 MODES = {"chat", "research", "write", "documents"}
 SYSTEM_PROMPTS = {
     "chat": (
@@ -56,11 +58,30 @@ def _loopback(hostname: str | None) -> bool:
         return False
 
 
-def _provider_config() -> tuple[str, str, str, float] | None:
+def _configured_models() -> tuple[str, ...]:
+    default_model = os.environ.get("REVEXA_AI_MODEL", "").strip()
+    if not default_model:
+        return ()
+    configured = [default_model]
+    configured.extend(
+        model.strip()
+        for model in os.environ.get("REVEXA_AI_MODELS", "").split(",")
+        if model.strip()
+    )
+    models = tuple(dict.fromkeys(configured))
+    if len(models) > MAX_CONFIGURED_MODELS or any(
+        len(model) > MAX_MODEL_NAME_CHARS or any(ord(char) < 32 for char in model)
+        for model in models
+    ):
+        raise ValueError("REVEXA_AI_MODELS must contain at most 8 valid model IDs.")
+    return models
+
+
+def _provider_config() -> tuple[str, str, str, float, tuple[str, ...]] | None:
     api_key = os.environ.get("REVEXA_AI_API_KEY", "").strip()
-    model = os.environ.get("REVEXA_AI_MODEL", "").strip()
+    models = _configured_models()
     base_url = os.environ.get("REVEXA_AI_BASE_URL", "https://api.openai.com/v1").strip().rstrip("/")
-    if not api_key or not model:
+    if not api_key or not models:
         return None
 
     parsed = urllib.parse.urlsplit(base_url)
@@ -81,13 +102,17 @@ def _provider_config() -> tuple[str, str, str, float] | None:
         raise ValueError("REVEXA_AI_TIMEOUT_SECONDS must be a number.") from error
     if not 1 <= timeout <= 120:
         raise ValueError("REVEXA_AI_TIMEOUT_SECONDS must be between 1 and 120.")
-    return base_url, api_key, model, timeout
+    return base_url, api_key, models[0], timeout, models
 
 
 def _complete_with_provider(
-    question: str, mode: str, document_text: str, config: tuple[str, str, str, float]
+    question: str,
+    mode: str,
+    document_text: str,
+    config: tuple[str, str, str, float, tuple[str, ...]],
+    selected_model: str | None = None,
 ) -> str:
-    base_url, api_key, model, timeout = config
+    base_url, api_key, default_model, timeout, _models = config
     user_content = question
     if document_text:
         user_content += (
@@ -98,7 +123,7 @@ def _complete_with_provider(
         )
     payload = _json_bytes(
         {
-            "model": model,
+            "model": selected_model or default_model,
             "messages": [
                 {"role": "system", "content": SYSTEM_PROMPTS[mode]},
                 {"role": "user", "content": user_content},
@@ -159,11 +184,31 @@ class RevexaHandler(SimpleHTTPRequestHandler):
 
     def do_GET(self) -> None:
         if self.path == "/api/health":
-            configured = bool(
-                os.environ.get("REVEXA_AI_API_KEY", "").strip()
-                and os.environ.get("REVEXA_AI_MODEL", "").strip()
+            try:
+                config = _provider_config()
+            except ValueError:
+                self._send_json(
+                    503,
+                    {
+                        "status": "error",
+                        "aiConfigured": False,
+                        "models": [],
+                        "defaultModel": None,
+                        "code": "provider_configuration_invalid",
+                        "error": "AI provider configuration is invalid.",
+                    },
+                )
+                return
+            models = list(config[4]) if config else []
+            self._send_json(
+                200,
+                {
+                    "status": "ok",
+                    "aiConfigured": bool(config),
+                    "models": models,
+                    "defaultModel": config[2] if config else None,
+                },
             )
-            self._send_json(200, {"status": "ok", "aiConfigured": configured})
             return
         super().do_GET()
 
@@ -197,6 +242,7 @@ class RevexaHandler(SimpleHTTPRequestHandler):
         question = payload.get("question")
         mode = payload.get("mode", "chat")
         document_text = payload.get("documentText", "")
+        requested_model = payload.get("model")
         if not isinstance(question, str) or not question.strip() or len(question) > MAX_QUESTION_CHARS:
             self._send_json(400, {"error": "Question must contain 1 to 8000 characters.", "code": "invalid_question"})
             return
@@ -205,6 +251,13 @@ class RevexaHandler(SimpleHTTPRequestHandler):
             return
         if not isinstance(document_text, str) or len(document_text) > MAX_DOCUMENT_CHARS:
             self._send_json(400, {"error": "Document text must be at most 50000 characters.", "code": "invalid_document"})
+            return
+        if requested_model is not None and (
+            not isinstance(requested_model, str)
+            or not requested_model.strip()
+            or len(requested_model) > MAX_MODEL_NAME_CHARS
+        ):
+            self._send_json(400, {"error": "Choose a configured model.", "code": "invalid_model"})
             return
         if mode == "research":
             self._send_json(
@@ -227,8 +280,13 @@ class RevexaHandler(SimpleHTTPRequestHandler):
                 {"error": "Set REVEXA_AI_API_KEY and REVEXA_AI_MODEL to enable live AI.", "code": "ai_not_configured"},
             )
             return
+        if requested_model is not None and requested_model not in config[4]:
+            self._send_json(400, {"error": "Choose a configured model.", "code": "invalid_model"})
+            return
         try:
-            answer = _complete_with_provider(question.strip(), mode, document_text, config)
+            answer = _complete_with_provider(
+                question.strip(), mode, document_text, config, requested_model
+            )
         except RuntimeError as error:
             self._send_json(502, {"error": str(error), "code": "provider_request_failed"})
             return

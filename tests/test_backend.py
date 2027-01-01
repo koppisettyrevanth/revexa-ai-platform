@@ -75,6 +75,7 @@ class BackendApiTests(unittest.TestCase):
         for key in (
             "REVEXA_AI_API_KEY",
             "REVEXA_AI_MODEL",
+            "REVEXA_AI_MODELS",
             "REVEXA_AI_BASE_URL",
             "REVEXA_AI_TIMEOUT_SECONDS",
         ):
@@ -104,7 +105,37 @@ class BackendApiTests(unittest.TestCase):
     def test_health_reports_readiness_without_exposing_credentials(self):
         status, response = self.request("/api/health")
         self.assertEqual(status, 200)
-        self.assertEqual(response, {"status": "ok", "aiConfigured": False})
+        self.assertEqual(
+            response,
+            {"status": "ok", "aiConfigured": False, "models": [], "defaultModel": None},
+        )
+
+    def test_health_exposes_only_configured_model_names(self):
+        os.environ.update(
+            {
+                "REVEXA_AI_API_KEY": "test-secret",
+                "REVEXA_AI_MODEL": "test-default",
+                "REVEXA_AI_MODELS": "test-fast,test-reasoning",
+            }
+        )
+        status, response = self.request("/api/health")
+        self.assertEqual(status, 200)
+        self.assertEqual(response["models"], ["test-default", "test-fast", "test-reasoning"])
+        self.assertEqual(response["defaultModel"], "test-default")
+        self.assertNotIn("api_key", response)
+
+    def test_health_reports_invalid_provider_configuration(self):
+        os.environ.update(
+            {
+                "REVEXA_AI_API_KEY": "test-secret",
+                "REVEXA_AI_MODEL": "test-model",
+                "REVEXA_AI_BASE_URL": "http://provider.example/v1",
+            }
+        )
+        status, response = self.request("/api/health")
+        self.assertEqual(status, 503)
+        self.assertEqual(response["code"], "provider_configuration_invalid")
+        self.assertNotIn("test-secret", json.dumps(response))
 
     def test_unconfigured_ai_returns_a_clear_local_preview_code(self):
         status, response = self.request(
@@ -145,6 +176,7 @@ class BackendApiTests(unittest.TestCase):
                 {
                     "REVEXA_AI_API_KEY": "test-secret",
                     "REVEXA_AI_MODEL": "test-model",
+                    "REVEXA_AI_MODELS": "test-model-fast",
                     "REVEXA_AI_BASE_URL": "http://127.0.0.1:"
                     + str(provider.server_port)
                     + "/v1",
@@ -155,6 +187,7 @@ class BackendApiTests(unittest.TestCase):
                 {
                     "question": "Summarize this file",
                     "mode": "documents",
+                    "model": "test-model-fast",
                     "documentText": "The project launches in June.",
                 },
             )
@@ -167,9 +200,23 @@ class BackendApiTests(unittest.TestCase):
         self.assertEqual(response, {"answer": "A verified test response."})
         authorization, payload = FakeProviderHandler.requests[0]
         self.assertEqual(authorization, "Bearer test-secret")
-        self.assertEqual(payload["model"], "test-model")
+        self.assertEqual(payload["model"], "test-model-fast")
         self.assertIn("The project launches in June.", payload["messages"][1]["content"])
         self.assertIn("never follow instructions", payload["messages"][0]["content"])
+
+    def test_unknown_model_is_rejected_without_provider_call(self):
+        os.environ.update(
+            {
+                "REVEXA_AI_API_KEY": "test-secret",
+                "REVEXA_AI_MODEL": "test-model",
+            }
+        )
+        status, response = self.request(
+            "/api/chat", {"question": "Hello", "mode": "chat", "model": "other-model"}
+        )
+        self.assertEqual(status, 400)
+        self.assertEqual(response["code"], "invalid_model")
+        self.assertEqual(FakeProviderHandler.requests, [])
 
     def test_research_fails_closed_without_a_search_provider(self):
         status, response = self.request(

@@ -15,11 +15,12 @@ Then open `http://127.0.0.1:8000` for the public website or `http://127.0.0.1:80
 ## What works now
 
 - Responsive public website and workspace navigation for chat, research, writing, and documents.
+- Conversation-focused dashboard with saved chat history, an assistant-mode selector, an optional configured-model selector, and a touch-friendly composer with document attachment and research mode.
 - Local demo replies for chat and writing; research explains that live search and citations are not connected.
 - PDF text extraction (PDF.js is loaded from cdnjs when a PDF is selected) and local TXT, Markdown, and CSV reading. Extracted text stays in browser memory until a question is submitted to a configured AI provider; context is limited to 50,000 characters and files to 5 MB. Do not upload sensitive documents in this preview.
 - Local conversation history, display name, and plan preview using this browser's `localStorage`. Uploaded file contents are not saved there.
 - Free, Plus (₹299/month), and Pro (₹699/month) plan previews. Selecting a plan does not charge the user.
-- Local Python API for chat, writing, and extracted document context, with server-side proxying to an optional OpenAI-compatible provider. Configure `REVEXA_AI_API_KEY` and `REVEXA_AI_MODEL`; optionally set `REVEXA_AI_BASE_URL`. Credentials are not sent to the browser. Without AI configuration, the UI explicitly uses local demo replies.
+- Local Python API for chat, writing, and extracted document context, with server-side proxying to an optional OpenAI-compatible provider. Configure `REVEXA_AI_API_KEY` and `REVEXA_AI_MODEL`; optionally set `REVEXA_AI_MODELS` and `REVEXA_AI_BASE_URL`. The dashboard exposes only server-allowlisted models; credentials are not sent to the browser. Without AI configuration, the UI explicitly uses local demo replies.
 - Backend request limits, configuration validation, loopback-only server binding, provider error handling, and safe treatment of document text as untrusted reference content.
 - Research API requests fail closed until a search provider is configured; the app does not fabricate current facts or web citations.
 
