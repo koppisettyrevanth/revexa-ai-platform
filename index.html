@@ -443,7 +443,7 @@
           if (message.role !== "user") {
             const label = document.createElement("span");
             label.className = "answer-label";
-            label.textContent = message.source === "api" ? "Connected AI response" : "Local demo preview";
+            label.textContent = message.source === "api" ? "Connected AI response" : message.source === "error" ? "Request failed" : "Local demo preview";
             body.append(label);
           }
           row.append(avatar, body);
@@ -515,19 +515,27 @@
       }
 
       async function getReply(prompt) {
+        let response;
         try {
-          const response = await fetch("/api/chat", {
+          response = await fetch("/api/chat", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ question: prompt, mode: state.mode, documentText: state.documentText.slice(0, 50000) })
           });
-          const contentType = response.headers.get("content-type") || "";
-          if (response.ok && contentType.includes("application/json")) {
-            const data = await response.json();
-            if (typeof data.answer === "string" && data.answer.trim()) return { content: data.answer.trim(), source: "api" };
-          }
         } catch { /* The local preview remains usable when no API server is configured. */ }
-        return { content: localPreview(prompt), source: "demo" };
+        if (!response) return { content: localPreview(prompt), source: "demo" };
+        const contentType = response.headers.get("content-type") || "";
+        let data;
+        if (contentType.includes("application/json")) {
+          try { data = await response.json(); }
+          catch { throw new Error("The AI service returned an invalid response."); }
+        }
+        if (!response.ok) {
+          if (data?.code === "ai_not_configured") return { content: localPreview(prompt), source: "demo" };
+          throw new Error(data?.error || "The AI service could not complete this request.");
+        }
+        if (typeof data?.answer === "string" && data.answer.trim()) return { content: data.answer.trim(), source: "api" };
+        throw new Error("The AI service returned an unsupported response.");
       }
 
       async function sendMessage() {
@@ -544,7 +552,12 @@
         updateConversation();
         $("#scrollAnchor").scrollIntoView({ behavior: "smooth", block: "end" });
         const requestSessionId = state.activeId;
-        const reply = await getReply(prompt);
+        let reply;
+        try {
+          reply = await getReply(prompt);
+        } catch (error) {
+          reply = { content: "I couldn’t complete that request: " + error.message, source: "error" };
+        }
         if (state.activeId !== requestSessionId || state.mode !== requestMode) {
           $("#sendButton").disabled = false;
           return;

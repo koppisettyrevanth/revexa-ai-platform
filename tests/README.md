@@ -1,39 +1,9 @@
-# REVEXA AI — Testing
+# Tests
 
-Welcome to the testing section of REVEXA AI.
+Run the local backend contract and provider-proxy tests from the repository root:
 
-## Testing Objectives
+```powershell
+python -m unittest discover -s tests -v
+```
 
-Ensure that REVEXA AI is reliable, secure, and works correctly.
-
-## Planned Tests
-
-- AI Chat tests
-- Web Search tests
-- Backend API tests
-- User Authentication tests
-- Database tests
-- Frontend tests
-- Mobile application tests
-
-## Testing Tools
-
-- Pytest
-- Jest
-- Playwright
-
-## Quality Goals
-
-- Reliable functionality
-- Accurate error handling
-- Secure user data
-- Responsive user experience
-- Automated testing
-
-## Development Status
-
-Version: 1.0
-
-Status: Planned
-
-Target Launch: 2027
+The provider-proxy test starts a fake OpenAI-compatible endpoint on loopback; it does not make external requests or require credentials. These tests cover request validation, unconfigured-service behavior, provider forwarding, and research fail-closed behavior. Browser interaction and authentication, billing, and real web-search tests are not yet available.

@@ -10,9 +10,9 @@ The current frontend is a dependency-free static MVP in the repository-root `ind
 - Conversation history and preview preferences are stored in browser `localStorage`; uploaded files and extracted document text are not persisted.
 - The account and subscription controls are previews, not authentication or billing.
 
-## Optional AI endpoint
+## Local API and optional AI endpoint
 
-When available at the same origin, `POST /api/chat` receives a JSON object:
+Run `python backend/server.py` from the repository root to serve the frontend and local API on `http://127.0.0.1:8000`. The endpoint accepts:
 
 ```json
 {
@@ -22,4 +22,6 @@ When available at the same origin, `POST /api/chat` receives a JSON object:
 }
 ```
 
-`mode` is one of `chat`, `research`, `write`, or `documents`. A successful JSON response must include a non-empty string `answer`. Do not place AI provider keys in frontend code. The backend must enforce authentication and authorization where applicable, input validation, document-size limits, rate limits, privacy controls, and safe provider usage.
+`mode` is one of `chat`, `research`, `write`, or `documents`. A successful JSON response includes a non-empty string `answer`. With no provider configured, the local backend returns `503` with `code: "ai_not_configured"` and the UI falls back to its labeled preview. Other backend errors are surfaced as failed requests instead of being presented as demo answers.
+
+The local Python backend can proxy chat, writing, and extracted document context to an OpenAI-compatible provider. Configure its API key, model, and optional base URL with server-side environment variables; never put provider credentials in frontend code. Research intentionally fails closed until a web-search provider is configured. See `backend/README.md` for the setup and security boundary.
